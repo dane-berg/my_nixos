@@ -100,6 +100,29 @@ rebuild() {
 	git add .
 	git diff -U0 HEAD
 
+	buildonly
+
+	# Get current generation metadata
+	current=$(nixos-rebuild list-generations | grep True | cut -c 1-93 || (($? == 1)))
+
+	# Commit all changes with the generation metadata
+	git commit -aqm "$host_name $current"
+
+	# Allow the user to write a custom commit message
+	git commit --amend
+
+	# Notify all OK!
+	notify-send -e "NixOS Rebuilt OK!" --icon=software-update-available
+}
+
+build() {
+	buildonly
+
+	# Notify all OK!
+	notify-send -e "NixOS Rebuilt OK!" --icon=software-update-available
+}
+
+buildonly() {
 	echo "NixOS Rebuilding..."
 
 	# Rebuild & log traceback while displaying a spinner
@@ -130,9 +153,6 @@ rebuild() {
 
 	# Allow the user to write a custom commit message
 	git commit --amend
-
-	# Notify all OK!
-	notify-send -e "NixOS Rebuilt OK!" --icon=software-update-available
 }
 
 update() {
@@ -168,6 +188,10 @@ update() {
 if [[ "$1" = "format" ]]; then
 	shift
 	format "$@"
+elif [[ "$1" = "build" ]]; then
+	shift
+	log_file=nixos-switch.log
+	build "$@"
 elif [[ "$1" = "rebuild" ]]; then
 	shift
 	log_file=nixos-switch.log
@@ -180,6 +204,7 @@ else
 	echo "usage: [--flake <flake>] <command>"
 	echo "Commands include:"
 	echo "  format   Formats all files in /etc/nixos, recursively"
+	echo "  build    Rebuilds the current configuration"
 	echo "  rebuild  Opens provided files in $editor, rebuilds, and commits the result"
 	echo "  update   Updates nix packages and commits the result"
 fi
