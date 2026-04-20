@@ -25,6 +25,6 @@
     gimp-with-plugins
     libreoffice
     obsidian
-    blueberry
+    blueman
   ];
 }

@@ -22,7 +22,7 @@
     git
     home-manager
     libnotify
-    neofetch
+    fastfetch
     shfmt
     appimage-run
     proton-pass
