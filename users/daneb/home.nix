@@ -136,7 +136,8 @@
       extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
         # explore using; nix flake show "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons"
         darkreader
-        onepassword-password-manager
+        proton-pass
+        proton-vpn
         react-devtools
         ublock-origin
       ];

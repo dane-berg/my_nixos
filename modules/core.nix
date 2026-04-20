@@ -25,6 +25,7 @@
     neofetch
     shfmt
     appimage-run
+    proton-pass
   ];
 
   programs._1password.enable = true;
