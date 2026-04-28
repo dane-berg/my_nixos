@@ -85,6 +85,7 @@
       user.name = "dane-berg";
       user.email = "dayneberg12@gmail.com";
     };
+    signing.format = "ssh";
   };
 
   # a useful reference at https://www.reddit.com/r/NixOS/comments/15zkfj1/simple_homemanager_firefox_setup/
@@ -136,8 +137,9 @@
       extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
         # explore using; nix flake show "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons"
         darkreader
+        indie-wiki-buddy
         proton-pass
-        proton-vpn
+        # proton-vpn
         react-devtools
         ublock-origin
       ];

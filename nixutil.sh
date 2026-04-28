@@ -53,6 +53,7 @@ assert_changes() {
 }
 
 spinner() {
+	printf "\n"
 	local pid=$!
 	local delay=0.75
 	local spinstr='|/-\'

@@ -22,6 +22,8 @@
     sqlite
     typescript
     yarn
+    pnpm
+    esbuild
   ];
 
   services.snap.enable = true;

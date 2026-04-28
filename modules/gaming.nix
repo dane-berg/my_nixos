@@ -30,7 +30,7 @@
 
   environment.systemPackages = with pkgs; [
     wineWowPackages.stable
-    lutris
+    # lutris
     prismlauncher
     temurin-bin
   ];

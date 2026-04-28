@@ -28,9 +28,6 @@
     proton-pass
   ];
 
-  programs._1password.enable = true;
-  programs._1password-gui.enable = true;
-
   # TODO: setup secrets & user passwords, and then enable the setting below
   # Don't allow mutation of users outside the config.
   # users.mutableUsers = false;
