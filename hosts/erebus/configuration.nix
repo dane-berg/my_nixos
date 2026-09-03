@@ -15,6 +15,7 @@
     ../../modules/development.nix
     ../../modules/personal.nix
     ../../modules/gamedev.nix
+    ../../modules/gaming.nix
   ];
 
   # Bootloader.
