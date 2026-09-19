@@ -104,7 +104,7 @@ rebuild() {
 	buildonly
 
 	# Get current generation metadata
-	current=$(nixos-rebuild list-generations | grep True | cut -c 1-93 || (($? == 1)))
+	current=$(nixos-rebuild list-generations | grep True | cut -c 1-93 || (($? == 1)) )
 
 	# Commit all changes with the generation metadata
 	git commit -aqm "$host_name $current"
@@ -132,7 +132,7 @@ buildonly() {
 
 	# Output simplified errors
 	export GREP_COLORS='ms=01;31' # display errors in red
-	error_message=$(cat "$log_file" | grep -A 4 --color='always' -i "error:" || (($? == 1)))
+	error_message=$(cat "$log_file" | grep -A 4 --color='always' -i "error:" || (($? == 1)) )
 	if [ -n "$error_message" ]; then
 		echo "nixos-rebuild switch --flake /etc/nixos#$host_name failed with message:"
 		echo "$error_message"
@@ -141,13 +141,13 @@ buildonly() {
 
 	# Output warnings if there are no errors
 	export GREP_COLORS='ms=01;34' # display warnings in blue
-	warning_message=$(cat "$log_file" | grep --color='always' -i "evaluation warning" || (($? == 1)))
+	warning_message=$(cat "$log_file" | grep --color='always' -i "evaluation warning" || (($? == 1)) )
 	echo "$warning_message"
 	tail -n 1 "$log_file"
 	echo "" # newline
 
 	# Get current generation metadata
-	current=$(nixos-rebuild list-generations | grep True | cut -c 1-93 || (($? == 1)))
+	current=$(nixos-rebuild list-generations | grep True | cut -c 1-93 || (($? == 1)) )
 
 	# Commit all changes with the generation metadata
 	git commit -aqm "$host_name $current"
@@ -173,7 +173,7 @@ update() {
 	assert_changes
 
 	# Get current generation metadata
-	current=$(nixos-rebuild list-generations | grep True || (($? == 1)))
+	current=$(nixos-rebuild list-generations | grep True || (($? == 1)) )
 
 	# Commit all changes with the generation metadata
 	git commit -aqm "$host_name $current"

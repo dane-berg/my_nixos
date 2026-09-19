@@ -152,9 +152,8 @@
   };
 
   # a useful reference at https://github.com/thomashoneyman/.dotfiles/blob/69d61ae8650f12f123d375534714c78a3095fb0e/modules/programs/default.nix
-  programs.vscode = {
+  programs.vscodium = {
     enable = true;
-    package = pkgs.vscodium;
     profiles.default.userSettings = {
       "editor.formatOnSave" = true;
       "prettier.singleAttributePerLine" = true;
