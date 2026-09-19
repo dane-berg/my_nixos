@@ -29,7 +29,7 @@
   programs.gamemode.enable = true;
 
   environment.systemPackages = with pkgs; [
-    wineWowPackages.stable
+    wineWow64Packages.stable
     # lutris
     prismlauncher
     temurin-bin
