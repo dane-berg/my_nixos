@@ -33,5 +33,6 @@
     # lutris
     prismlauncher
     temurin-bin
+    flatpak
   ];
 }
