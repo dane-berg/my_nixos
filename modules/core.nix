@@ -45,4 +45,9 @@
     dates = "daily";
     options = "--delete-older-than 30d";
   };
+
+  security.pki.caCertificateBlacklist = [
+    "Comodo AAA Services root"
+    "emSign ECC Root CA - G3"
+  ];
 }
