@@ -26,5 +26,6 @@
     libreoffice
     obsidian
     blueman
+    proton-vpn
   ];
 }
