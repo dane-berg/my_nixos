@@ -46,11 +46,6 @@
     options = "--delete-older-than 30d";
   };
 
-  security.pki.caCertificateBlacklist = [
-    "Comodo AAA Services root"
-    "emSign ECC Root CA - G3"
-  ];
-
   # block any service attempting to put your machine to sleep via systemd
   systemd.sleep.settings.Sleep = {
     AllowHibernation = "no";
