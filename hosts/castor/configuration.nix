@@ -15,6 +15,7 @@
     ../../modules/gamedev.nix
     ../../modules/gaming.nix
     ../../modules/personal.nix
+    ../../modules/llm.nix
   ];
 
   nix.settings.trusted-users = ["daneb"];
