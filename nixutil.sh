@@ -41,6 +41,7 @@ fi
 # cd to the config dir
 # Use NIXOS_CONFIG_PATH env var if set, otherwise default to /etc/nixos
 export CONFIG_DIR="${NIXOS_CONFIG_PATH:-/etc/nixos}"
+echo "using CONFIG_DIR=$CONFIG_DIR"
 pushd "$CONFIG_DIR"
 
 # ------------ START OF FUNCTION DEFINITIONS ------------

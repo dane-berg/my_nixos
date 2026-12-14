@@ -9,7 +9,7 @@
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   environment.variables = {
-    NIXOS_CONFIG_PATH = "/etc/nixos";
+    NIXOS_CONFIG_PATH = "/home/daneb/my_nixos";
   };
 
   # Shell aliases that dynamically reference the env var at runtime.
