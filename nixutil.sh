@@ -38,8 +38,10 @@ if ! [ -n "$host_name" ]; then
 	exit 1
 fi
 
-# cd to your config dir
-pushd /etc/nixos/
+# cd to the config dir
+# Use NIXOS_CONFIG_PATH env var if set, otherwise default to /etc/nixos
+export CONFIG_DIR="${NIXOS_CONFIG_PATH:-/etc/nixos}"
+pushd "$CONFIG_DIR"
 
 # ------------ START OF FUNCTION DEFINITIONS ------------
 
@@ -127,14 +129,14 @@ buildonly() {
 	echo "NixOS Rebuilding..."
 
 	# Rebuild & log traceback while displaying a spinner
-	sudo nixos-rebuild switch --flake /etc/nixos#$host_name &>"$log_file" &
+	sudo nixos-rebuild switch --flake "$CONFIG_DIR#$host_name" &>"$log_file" &
 	spinner
 
 	# Output simplified errors
 	export GREP_COLORS='ms=01;31' # display errors in red
 	error_message=$(cat "$log_file" | grep -A 4 --color='always' -i "error:" || (($? == 1)) )
 	if [ -n "$error_message" ]; then
-		echo "nixos-rebuild switch --flake /etc/nixos#$host_name failed with message:"
+		echo "nixos-rebuild switch --flake $CONFIG_DIR#$host_name failed with message:"
 		echo "$error_message"
 		exit 1
 	fi
@@ -204,7 +206,7 @@ elif [[ "$1" = "update" ]]; then
 else
 	echo "usage: [--flake <flake>] <command>"
 	echo "Commands include:"
-	echo "  format   Formats all files in /etc/nixos, recursively"
+	echo "  format   Formats all files in $CONFIG_DIR, recursively"
 	echo "  build    Rebuilds the current configuration"
 	echo "  rebuild  Opens provided files in $editor, rebuilds, and commits the result"
 	echo "  update   Updates nix packages and commits the result"

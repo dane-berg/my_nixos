@@ -8,9 +8,15 @@
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
+  environment.variables = {
+    NIXOS_CONFIG_PATH = "/etc/nixos";
+  };
+
+  # Shell aliases that dynamically reference the env var at runtime.
   environment.shellAliases = {
-    nixrb = "/etc/nixos/nixutil.sh rebuild";
-    nixup = "/etc/nixos/nixutil.sh update";
+    nixrb = "$NIXOS_CONFIG_PATH/nixutil.sh rebuild";
+    nixup = "$NIXOS_CONFIG_PATH/nixutil.sh update";
+    nixu = "$NIXOS_CONFIG_PATH/nixutil.sh";
   };
 
   powerManagement.enable = false;
